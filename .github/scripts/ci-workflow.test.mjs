@@ -23,7 +23,7 @@ describe("ci.yml e os checks obrigatorios da main", () => {
   });
 
   it("o push tambem valida branches independentes unlocked/*", () => {
-    expect(triggerBlock("push")).toMatch(/branches:[\\s\\S]*- "unlocked\\/\\*\\*"/);
+    expect(triggerBlock("push")).toContain('- "unlocked/**"');
   });
 
   it("o guard olha os arquivos do PR e pula os jobs quando nao ha codigo", () => {
@@ -33,7 +33,7 @@ describe("ci.yml e os checks obrigatorios da main", () => {
 
   it("os caminhos de codigo do guard sao os mesmos do filtro do push", () => {
     const push = triggerBlock("push");
-    const pathFilter = push.slice(push.indexOf("    paths:\\n"));
+    const pathFilter = push.slice(push.indexOf("    paths:"));
     const pushPaths = [...pathFilter.matchAll(/- "([^"]+)"/g)].map((m) => m[1]);
     const line = yaml.split("\n").find((l) => l.includes("const CODE_PATHS = "));
     // eslint-disable-next-line no-new-func
