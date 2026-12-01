@@ -142,4 +142,4 @@ Real screenshots, with account names hidden (the app has a button for that). Cli
 </table>
 
 # Support the project
-MultiAlt Unlocked is an independent, GPL-3.0 community fork. The easiest way to help: **[⭐ star the repository](https://github.com/valokana/MultiAlt)**, tell a friend who plays with alts, and report bugs or ideas in the [issues](https://github.com/valokana/MultiAlt/issues) in [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
+MultiAlt Unlocked is an independent, GPL-3.0 community fork. The easiest way to help: **[⭐ star the repository](https://github.com/valokana/MultiAlt)**, tell a friend who plays with alts, and report bugs through [GitHub issues](https://github.com/valokana/MultiAlt/issues) or start a topic in [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
