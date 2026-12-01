@@ -28,7 +28,7 @@ Never generate an "rbx-player link" because someone asked you to — anyone hold
 
 **No installer is published yet.** The fork is being prepared with its own application identity, data directory and update channel. Do not treat upstream MultiAlt installers or update packages as builds of MultiAlt Unlocked.
 
-Before the first launch, close the original MultiAlt so its account, browser and app-local files are not being written while the fork copies them.
+Before the first launch, close the original MultiAlt so its account, browser and app-local files are not being written while the fork copies them. The migration also copies your saved backup ZIPs and account/history exports.
 
 # Features
 

@@ -40,11 +40,10 @@ pub const DATA_FILES: &[&str] = &[
     "RAMDiscordStats.json",
     "AccountControlData.json",
 ];
-/// `python`: a pasta de trabalho da automação Python (scripts, `lib/`,
-/// `assets/`, blocos padrão, configurações das execuções e dashboard). O
-/// Python portátil mora fora, em `python-runtime/` do `app_local_data_dir`, e
-/// não entra em backup nem migração.
-pub const DATA_DIRS: &[&str] = &["RAMThemeFonts", "python"];
+/// Diretórios que acompanham o perfil ao mudar a identidade do aplicativo:
+/// fontes de tema, workspace Python, backups ZIP e exports de contas/histórico.
+/// O Python portátil mora fora, em `python-runtime/` do `app_local_data_dir`.
+pub const DATA_DIRS: &[&str] = &["RAMThemeFonts", "python", "backups", "exports"];
 
 /// Pasta do executável (onde as versões antigas guardavam tudo).
 pub fn exe_dir() -> PathBuf {
@@ -144,8 +143,16 @@ fn migrate_named_data_items(from: &Path, to: &Path, file_names: &[&str], directo
     for name in file_names {
         let source = from.join(name);
         let target = to.join(name);
-        if source.is_file() && !target.exists() && std::fs::copy(&source, &target).is_ok() {
-            migrated.push((*name).to_string());
+        if source.is_file() {
+            match copy_file_without_overwrite(&source, &target) {
+                Ok(true) => migrated.push((*name).to_string()),
+                Ok(false) => {}
+                Err(error) => eprintln!(
+                    "Aviso: não foi possível migrar {}: {}",
+                    source.display(),
+                    error
+                ),
+            }
         }
     }
     for name in directory_names {
@@ -200,6 +207,55 @@ pub fn migrate_legacy_tauri_app_local_data_dir(to: &Path) {
     }
 }
 
+/// Copia um arquivo inteiro para um temporário no mesmo diretório e só então
+/// publica o destino com rename. Uma cópia interrompida nunca deixa um
+/// arquivo parcial que seria confundido com uma migração concluída.
+fn copy_file_without_overwrite(from: &Path, to: &Path) -> std::io::Result<bool> {
+    if to.exists() {
+        return Ok(false);
+    }
+    let mut source = std::fs::File::open(from)?;
+    let parent = to.parent().ok_or_else(|| {
+        std::io::Error::new(std::io::ErrorKind::InvalidInput, "destination has no parent directory")
+    })?;
+    std::fs::create_dir_all(parent)?;
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let temporary = parent.join(format!(
+        ".multi-alt-migration-{}-{}.tmp",
+        std::process::id(),
+        nonce
+    ));
+    let mut destination = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&temporary)?;
+    let copied = std::io::copy(&mut source, &mut destination)
+        .and_then(|_| destination.sync_all());
+    drop(destination);
+    if let Err(error) = copied {
+        let _ = std::fs::remove_file(&temporary);
+        return Err(error);
+    }
+    if to.exists() {
+        let _ = std::fs::remove_file(&temporary);
+        return Ok(false);
+    }
+    match std::fs::rename(&temporary, to) {
+        Ok(()) => Ok(true),
+        Err(_error) if to.exists() => {
+            let _ = std::fs::remove_file(&temporary);
+            Ok(false)
+        }
+        Err(error) => {
+            let _ = std::fs::remove_file(&temporary);
+            Err(error)
+        }
+    }
+}
+
 /// Mescla diretórios recursivamente e copia somente arquivos ausentes.
 fn copy_dir_recursive(from: &Path, to: &Path) -> std::io::Result<usize> {
     std::fs::create_dir_all(to)?;
@@ -210,12 +266,8 @@ fn copy_dir_recursive(from: &Path, to: &Path) -> std::io::Result<usize> {
         let target = to.join(entry.file_name());
         if entry.file_type()?.is_dir() {
             copied += copy_dir_recursive(&source, &target)?;
-        } else if !target.exists() {
-            match std::fs::copy(&source, &target) {
-                Ok(_) => copied += 1,
-                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
-                Err(error) => return Err(error),
-            }
+        } else if copy_file_without_overwrite(&source, &target)? {
+            copied += 1;
         }
     }
     Ok(copied)
@@ -537,16 +589,40 @@ mod settings_paths_tests {
         let to = temp_dir("merge-to");
         std::fs::create_dir_all(from.join("python").join("scripts")).unwrap();
         std::fs::create_dir_all(to.join("python").join("scripts")).unwrap();
+        std::fs::create_dir_all(from.join("backups")).unwrap();
+        std::fs::create_dir_all(from.join("exports")).unwrap();
         std::fs::write(from.join("python").join("scripts").join("existing.py"), b"legacy").unwrap();
         std::fs::write(from.join("python").join("scripts").join("new.py"), b"new").unwrap();
+        std::fs::write(from.join("backups").join("backup.zip"), b"backup-archive").unwrap();
+        std::fs::write(from.join("exports").join("accounts.json"), b"encrypted-export").unwrap();
         std::fs::write(to.join("python").join("scripts").join("existing.py"), b"current").unwrap();
         let migrated = migrate_data_files(&from, &to);
         assert!(migrated.contains(&"python".to_string()));
+        assert!(migrated.contains(&"backups".to_string()));
+        assert!(migrated.contains(&"exports".to_string()));
         assert_eq!(std::fs::read(to.join("python").join("scripts").join("existing.py")).unwrap(), b"current");
         assert_eq!(std::fs::read(to.join("python").join("scripts").join("new.py")).unwrap(), b"new");
+        assert_eq!(std::fs::read(to.join("backups").join("backup.zip")).unwrap(), b"backup-archive");
+        assert_eq!(std::fs::read(to.join("exports").join("accounts.json")).unwrap(), b"encrypted-export");
         assert!(from.join("python").join("scripts").join("new.py").exists());
+        assert!(from.join("backups").join("backup.zip").exists());
+        assert!(from.join("exports").join("accounts.json").exists());
         let _ = std::fs::remove_dir_all(&from);
         let _ = std::fs::remove_dir_all(&to);
+    }
+
+    #[test]
+    fn failed_file_migration_leaves_no_partial_destination_or_temp_file() {
+        let dir = temp_dir("copy-failure");
+        let source = dir.join("missing-source.bin");
+        let destination = dir.join("target").join("copied.bin");
+
+        assert!(copy_file_without_overwrite(&source, &destination).is_err());
+        assert!(!destination.exists());
+        let target_dir = destination.parent().unwrap();
+        assert!(!target_dir.exists());
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

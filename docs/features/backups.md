@@ -40,6 +40,10 @@ Anda junto com a mudança de pasta: os dados saíram de "ao lado do executável"
 - O catálogo de versões é restaurado no caminho real de `get_versions_catalog_path()`, que fica fora da pasta de dados no modo portátil.
 - O rótulo é saneado para virar nome de arquivo (barra, `..`, caminho absoluto, controles, tamanho), mas o rótulo **exibido** é o que o usuário digitou, guardado no manifesto.
 
+## Migração do perfil para MultiAlt Unlocked
+
+Ao migrar do perfil original, o diretório `backups/` é copiado junto com os dados do usuário: os ZIPs já criados continuam disponíveis na nova instalação. O diretório `exports/` também é copiado, preservando arquivos exportados de contas e histórico. A cópia não apaga a origem e não substitui arquivos já existentes no destino.
+
 ## Pasta de dados
 
 Ordem de resolução (ver [architecture.md](../architecture.md#arquivos-de-persistência)): `RAM_DATA_DIR` → `portable.txt` ao lado do exe → `%LOCALAPPDATA%\MultiAlt Unlocked` → pasta do exe.

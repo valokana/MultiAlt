@@ -28,7 +28,7 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 
 **Ainda não há instalador publicado.** O fork está sendo preparado com identidade própria do aplicativo, pasta de dados separada e canal de atualização independente. Não trate os instaladores ou pacotes de atualização do MultiAlt original como versões do MultiAlt Unlocked.
 
-Antes da primeira abertura, feche o MultiAlt original para que os arquivos de contas, navegador e dados locais não sejam alterados enquanto o fork os copia.
+Antes da primeira abertura, feche o MultiAlt original para que os arquivos de contas, navegador e dados locais não sejam alterados enquanto o fork os copia. A migração também copia os ZIPs de backup e os exports de contas/histórico.
 
 # Funcionalidades
 
