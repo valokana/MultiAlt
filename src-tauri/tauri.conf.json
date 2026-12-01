@@ -28,7 +28,7 @@
   "bundle": {
     "active": true,
     "publisher": "MultiAlt Unlocked Community",
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "targets": [
       "msi"
     ],
