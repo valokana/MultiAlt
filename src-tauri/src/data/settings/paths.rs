@@ -214,11 +214,11 @@ fn copy_file_without_overwrite(from: &Path, to: &Path) -> std::io::Result<bool> 
     if to.exists() {
         return Ok(false);
     }
-    let mut source = std::fs::File::open(from)?;
     let parent = to.parent().ok_or_else(|| {
         std::io::Error::new(std::io::ErrorKind::InvalidInput, "destination has no parent directory")
     })?;
     std::fs::create_dir_all(parent)?;
+    let mut source = std::fs::File::open(from)?;
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
@@ -232,6 +232,7 @@ fn copy_file_without_overwrite(from: &Path, to: &Path) -> std::io::Result<bool> 
         .write(true)
         .create_new(true)
         .open(&temporary)?;
+
     let copied = std::io::copy(&mut source, &mut destination)
         .and_then(|_| destination.sync_all());
     drop(destination);
@@ -239,6 +240,7 @@ fn copy_file_without_overwrite(from: &Path, to: &Path) -> std::io::Result<bool> 
         let _ = std::fs::remove_file(&temporary);
         return Err(error);
     }
+
     if to.exists() {
         let _ = std::fs::remove_file(&temporary);
         return Ok(false);
