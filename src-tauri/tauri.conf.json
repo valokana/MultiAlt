@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/nicovank/tauri-v2/main/packages/cli/schema.json",
-  "productName": "MultiAlt",
+  "productName": "MultiAlt Unlocked",
   "version": "2.0.0",
-  "identifier": "com.luanmacea.roblox-account-manager",
+  "identifier": "org.multialt.unlocked",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "MultiAlt",
+        "title": "MultiAlt Unlocked",
         "width": 1100,
         "height": 700,
         "minWidth": 750,
@@ -27,7 +27,7 @@
   },
   "bundle": {
     "active": true,
-    "publisher": "Luan Silveira",
+    "publisher": "MultiAlt Unlocked Community",
     "createUpdaterArtifacts": true,
     "targets": [
       "msi"
@@ -45,7 +45,7 @@
       },
       "wix": {
         "template": "wix-peruser.wxs",
-        "upgradeCode": "ea97e4e5-4634-554b-8c91-822b0b369761"
+        "upgradeCode": "8a5c1e20-7b6d-4c93-a2f1-5e8d9b0c6a42"
       }
     }
   },
