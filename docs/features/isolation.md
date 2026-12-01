@@ -55,7 +55,7 @@ sequenceDiagram
 | **Full** | Medium + `%LOCALAPPDATA%\Roblox\Downloads`, `%LOCALAPPDATA%\Roblox\Logs`; cada subpasta de **`%LOCALAPPDATA%\Roblox\Versions`**, `%ProgramFiles%\Roblox\Versions`, `%ProgramFiles(x86)%\Roblox\Versions`; `%PROGRAMDATA%\Roblox`; para `Bloxstrap`, `Fishstrap`, `Voidstrap` em `%LOCALAPPDATA%`: `Logs`, `Downloads` e cada subpasta de `Versions` |
 
 Exceções no Full:
-- Pastas sob `%LOCALAPPDATA%\Roblox Account Manager\RobloxVersions` (versões do catálogo do app) nunca são apagadas.
+- Pastas sob `%LOCALAPPDATA%\MultiAlt Unlocked\RobloxVersions` (versões do catálogo do app) nunca são apagadas.
 - Pastas com `RobloxStudioBeta.exe` são mantidas, a menos que `IncludeStudio = true`.
 
 > **ATENÇÃO**
@@ -66,7 +66,7 @@ Exceções no Full:
 
 ## Regras de negócio
 
-- **Fast flags (`PreserveFastFlags`, default `true`, só no Full):** antes do wipe lê `ClientSettings\ClientAppSettings.json` de cada pasta em `%LOCALAPPDATA%\Roblox\Versions` (exceto as gerenciadas pelo app). Depois grava cópias em `%LOCALAPPDATA%\Roblox Account Manager\IsolationBackup\<pasta>-ClientAppSettings.json` e o mais recente em `IsolationBackup\PendingFastFlags.json`, aplicado quando a nova instalação aparecer (e então o pending é removido).
+- **Fast flags (`PreserveFastFlags`, default `true`, só no Full):** antes do wipe lê `ClientSettings\ClientAppSettings.json` de cada pasta em `%LOCALAPPDATA%\Roblox\Versions` (exceto as gerenciadas pelo app). Depois grava cópias em `%LOCALAPPDATA%\MultiAlt Unlocked\IsolationBackup\<pasta>-ClientAppSettings.json` e o mais recente em `IsolationBackup\PendingFastFlags.json`, aplicado quando a nova instalação aparecer (e então o pending é removido).
 - **Basic settings (`PreserveBasicSettings`, default `true`, só no Full):** `%LOCALAPPDATA%\Roblox\GlobalBasicSettings_13.xml` é lido antes e regravado depois.
 - **Spoof MachineGuid:** novo GUID v4 aleatório (`BCryptGenRandom`), escrito em `HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid` via script elevado. Valor original capturado em `Isolation.BackupMachineGuid`.
 - **Spoof MAC:** adaptador escolhido por `TargetAdapter` (subkey de 4 dígitos, descrição ou `NetCfgInstanceId`); sem preferência, o primeiro sem "virtual"/"loopback" na descrição. Novo MAC aleatório localmente administrado (bit `0x02`, unicast). Script grava `NetworkAddress` em `HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002BE10318}\<subkey>`, desabilita/reabilita o adaptador (600 ms) e faz `ipconfig /release` + `/renew`. Valores anteriores ficam em `BackupAdapterId` / `BackupNetworkAddress`.

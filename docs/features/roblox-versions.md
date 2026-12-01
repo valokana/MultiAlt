@@ -36,7 +36,7 @@ Relato do Discord: todas as contas de uma pessoa banidas por "using a disallowed
 ### Instalar
 1. `versions_install(installId, channel, versionHash, label)`; canal vazio → `LIVE`; hash obrigatório.
 2. Valida nomes: canal `[A-Za-z0-9_.-]{1,64}` (não `.`/`..`), hash `version-<hex>`.
-3. Destino: `%LOCALAPPDATA%\Roblox Account Manager\RobloxVersions\<canal>\<hash>`; staging em `<hash>.staging-<ms>` (apagado automaticamente em erro).
+3. Destino: `%LOCALAPPDATA%\MultiAlt Unlocked\RobloxVersions\<canal>\<hash>`; staging em `<hash>.staging-<ms>` (apagado automaticamente em erro).
 4. Manifesto `<hash>-rbxPkgManifest.txt` de `https://setup-aws.rbxcdn.com/` (LIVE) ou `…/channel/<canal>/`; se falhar num canal não-LIVE, tenta `…/channel/common/`.
 5. Baixa pacotes em paralelo (`MaxParallelDownloads`, 1–8), verifica hash (MD5 se 32 hex, SHA-256 se 64) e extrai cada zip na subpasta mapeada (`EXTRACT_ROOTS`, ex.: `content-textures3.zip` → `PlatformContent/pc/textures/`).
 6. Grava `AppSettings.xml`; exige `RobloxPlayerBeta.exe` no staging.
@@ -84,8 +84,8 @@ sequenceDiagram
 - **Uninstall:** recusado se a versão estiver rodando; apaga a pasta, remove do catálogo, limpa `DefaultVersion` se for ela e remove `RobloxVersion` de toda conta que a usava.
 - **Override por conta:** `versions_set_account_override(userId, versionId|null)`; vazio/null remove o campo. O comando está registrado, mas **nenhuma tela o chama**: o seletor do painel da conta ("Roblox Version (all accounts)") grava a `Versions.DefaultVersion` global. Hoje o `RobloxVersion` só é definido ou limpo em View/Edit Fields (com Developer Mode), por script (`update_account`) ou pelo web server (`SetField`/`RemoveField`).
 - **`touch_launched`** atualiza `last_launched_at` quando o PID é detectado (influencia o passo 3 da precedência).
-- **Catálogo** persistido em `%LOCALAPPDATA%\Roblox Account Manager\RAMVersions.json` (escrita via `.json.tmp` + `MoveFileExW` atômico). Na primeira execução, copia `RAMVersions.json` legado de ao lado do exe se existir.
-- **Isolamento Full nunca apaga** `%LOCALAPPDATA%\Roblox Account Manager\RobloxVersions`.
+- **Catálogo** persistido em `%LOCALAPPDATA%\MultiAlt Unlocked\RAMVersions.json` (escrita via `.json.tmp` + `MoveFileExW` atômico). Na primeira execução, copia `RAMVersions.json` legado de ao lado do exe se existir.
+- **Isolamento Full nunca apaga** `%LOCALAPPDATA%\MultiAlt Unlocked\RobloxVersions`.
 
 ## Configurações relacionadas
 
