@@ -223,11 +223,13 @@ fn copy_file_without_overwrite(from: &Path, to: &Path) -> std::io::Result<bool> 
     if to.exists() {
         return Ok(false);
     }
+    // Open the source before creating anything in the destination. A
+    // missing/inaccessible source must not leave an empty destination tree.
+    let mut source = std::fs::File::open(from)?;
     let parent = to.parent().ok_or_else(|| {
         std::io::Error::new(std::io::ErrorKind::InvalidInput, "destination has no parent directory")
     })?;
     std::fs::create_dir_all(parent)?;
-    let mut source = std::fs::File::open(from)?;
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
