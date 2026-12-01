@@ -3,18 +3,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 /**
- * O app foi bifurcado de `niccsprojects/Roblox-Account-Manager` e nasceu com a
- * identidade do autor original: `identifier` = `com.niccdevs.…`. Sem um
- * `publisher` declarado, o Tauri tira o nome do fabricante do segundo segmento
- * do identificador — e foi assim que a v0.1.0-beta saiu com
- * `CompanyName: niccdevs` nas propriedades do arquivo e no instalador.
- *
- * Estes campos são o que o usuário lê antes de instalar (e o que um dia vai ter
- * de casar com o certificado de assinatura), então ficam travados aqui.
- *
- * ⚠️ Não confundir com o `niccdevs` do [crypto.rs](../src-tauri/src/data/crypto.rs):
- * aquele é o cabeçalho do formato do `AccountData.json` e mudá-lo torna
- * ilegíveis as contas já gravadas.
+ * Identidade independente do fork. O instalador, o identificador Tauri e a
+ * entrada de autostart não podem colidir com o MultiAlt original: o usuário
+ * deve poder manter os dois instalados e alternar sem perder configurações.
  */
 const CONFIG = path.resolve(__dirname, "..", "src-tauri", "tauri.conf.json");
 const config = JSON.parse(readFileSync(CONFIG, "utf8"));
@@ -32,31 +23,28 @@ describe("identidade do app no instalador", () => {
   });
 
   it("usa o identificador deste projeto", () => {
-    expect(config.identifier).toBe("com.luanmacea.roblox-account-manager");
+    expect(config.identifier).toBe("org.multialt.unlocked");
   });
 });
 
 /**
- * Troca de nome para MultiAlt (03/10/2026, docs/rebrand-multialt.md). O nome do
- * produto mudou, mas duas coisas que o Tauri deriva dele **não** podem mudar,
- * senão quem já instalou ganha uma segunda cópia em vez de uma atualização.
+ * O fork tem sua própria identidade de instalação. Não compartilhar o
+ * upgrade code nem a entrada de autostart com o aplicativo upstream.
  */
 describe("troca de nome sem quebrar quem já instalou", () => {
-  it("o produto se chama MultiAlt", () => {
-    expect(config.productName).toBe("MultiAlt");
+  it("o produto se chama MultiAlt Unlocked", () => {
+    expect(config.productName).toBe("MultiAlt Unlocked");
   });
 
-  it("o MSI mantém o código de atualização das versões Roblox Account Manager", () => {
-    // Sem fixar, o Tauri calcula o código a partir do nome do produto — e um
-    // código novo faz o MSI instalar ao lado da versão antiga.
-    expect(config.bundle?.windows?.wix?.upgradeCode).toBe("ea97e4e5-4634-554b-8c91-822b0b369761");
+  it("o MSI tem um código de atualização próprio", () => {
+    expect(config.bundle?.windows?.wix?.upgradeCode).toBe("8a5c1e20-7b6d-4c93-a2f1-5e8d9b0c6a42");
+    expect(config.bundle?.windows?.wix?.upgradeCode).not.toBe("ea97e4e5-4634-554b-8c91-822b0b369761");
   });
 
-  it("a entrada de iniciar com o Windows mantém o nome antigo", () => {
-    // O plugin de autostart usa o nome do produto como nome da entrada no
-    // registro; com o nome novo, quem tem a opção ligada ficaria com duas.
+  it("a entrada de iniciar com o Windows usa o nome deste fork", () => {
     const lib = readFileSync(path.resolve(__dirname, "..", "src-tauri", "src", "lib.rs"), "utf8");
-    expect(lib).toMatch(/\.app_name\("Roblox Account Manager"\)/);
+    expect(lib).toMatch(/\.app_name\("MultiAlt Unlocked"\)/);
+    expect(lib).not.toMatch(/\.app_name\("Roblox Account Manager"\)/);
   });
 });
 
