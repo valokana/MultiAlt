@@ -27,6 +27,7 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 # Download
 
 **Ainda não há instalador publicado.** O fork está sendo preparado com identidade própria do aplicativo, pasta de dados separada e canal de atualização independente. Não trate os instaladores ou pacotes de atualização do MultiAlt original como versões do MultiAlt Unlocked.
+
 # Funcionalidades
 
 ### Contas
@@ -128,4 +129,4 @@ Fotos reais, com os nomes das contas ocultos (o app tem um botão para isso). Cl
 </table>
 
 # Apoie o projeto
-O MultiAlt Unlocked é um fork comunitário independente sob GPL-3.0. O jeito mais fácil de ajudar: **[⭐ dar uma estrela no repositório](https://github.com/valokana/MultiAlt)**, contar para um amigo que joga com alts e mandar bugs ou ideias nas [issues](https://github.com/valokana/MultiAlt/issues) ou no [Discord](https://github.com/valokana/MultiAlt/discussions).
+O MultiAlt Unlocked é um fork comunitário independente sob GPL-3.0. O jeito mais fácil de ajudar: **[⭐ dar uma estrela no repositório](https://github.com/valokana/MultiAlt)**, contar para um amigo que joga com alts e mandar bugs ou ideias nas [issues](https://github.com/valokana/MultiAlt/issues) em [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
