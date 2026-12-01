@@ -42,6 +42,10 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 | Make Friends | Faz todas as contas virarem amigas entre si (mesh) ou de uma conta (star), com intervalo configurável |
 | Modo streamer | Esconde os nomes de usuário na lista para gravar ou fazer live |
 | Backups | Cria, lista e restaura backups de contas, settings, scripts e temas de dentro do app |
+| Histórico de sessões | Consulta sessões, entradas, saídas e quedas detectadas de cada conta |
+| Gravações AFK | Importa gravações TinyTask e as reproduz após launch, reconexão ou nos ciclos AFK |
+| Presets de launch | Salva grupos de contas e destinos para abrir manualmente ou por agendamento |
+| Avatares | Salva visuais, monta usando o catálogo gratuito e distribui entre contas |
 
 ### Jogar
 | Funcionalidade | O que faz |
@@ -68,12 +72,15 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 | Otimização | Limite de FPS, gráficos, tamanho de janela, prioridade do processo, EcoQoS, limites de CPU/memória e FastFlags — um perfil para jogar normal e perfis separados para mains e alts do Auto Rejoin |
 | Isolamento pré-launch | Limpa cache, rastros no registro, MachineGuid e MAC antes de cada launch para uma conta não herdar a sessão da outra (Windows, só com nenhum cliente aberto) |
 | Scripts | Automação em JavaScript dentro do gerenciador (isolada, com permissões por script) pela API `ram.*` |
+| Automação Python | Executa scripts Python com editor, funções globais, dashboard, explorer e inspector |
+| Alertas do Discord | Envia notificações de quedas/reconexões, status das contas e resumo diário pelo seu webhook |
+| MultiAlt Live | Exibe janelas selecionadas do Roblox numa grade separada para OBS e transmissões |
 | API Web local / Nexus | API HTTP local e servidor WebSocket para ferramentas externas e o `Nexus.lua` (não vem no instalador padrão) |
 
 ### App
 | Funcionalidade | O que faz |
 | :--- | :--- |
-| Atualização automática | Procura versões novas e se atualiza sozinho |
+| Canal de atualização | O updater é próprio do fork, mas as atualizações ainda não são publicadas até configurar as chaves de assinatura e o canal de release |
 | Temas | Editor de tema embutido: cores, estilo de botão e fontes, com presets exportáveis |
 | Idiomas | Inglês, português e espanhol (alemão parcial) |
 | Modo de vídeo seguro | Se a janela abrir em branco, o app se recupera sozinho (ou segure **Shift** ao abrir) |
@@ -90,7 +97,7 @@ Settings → `General` → `Multi Roblox` (com o Roblox fechado).
 A Byfron já declarou que múltiplos clientes podem ser vistos como comportamento suspeito — ative por sua conta e risco.
 
 **Posso ser banido por usar isso?**
-Não viola os Termos de Serviço do Roblox, mas alguns jogos proíbem alts — confira as regras do jogo antes.
+O Roblox e cada experiência podem ter regras sobre múltiplas contas e automação. Confira os Termos atuais do Roblox e as regras de cada experiência.
 
 **Como faço backup das minhas contas?**
 Pelo app: Settings → `Backups` ([detalhes](docs/features/backups.md)). O zip leva o `AccountData.key` junto — sem ele o backup não restaura —, então, **sem senha no app, quem tiver o zip consegue abrir as contas**. Se você guarda backup em nuvem, ponha senha antes (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
@@ -104,8 +111,14 @@ Uma faixa amarela no topo do app tem o botão **Voltar ao modo normal**. Se ela 
 **Funciona no Mac?**
 Ainda não — o suporte a macOS é parcial.
 
-# Versão 0.x (Beta)
-Em desenvolvimento ativo: as versões 0.x vão até a primeira versão completamente corrigida, que será a 1.0.0. Espere bugs e mudanças de comportamento entre elas.
+# Roadmap
+O MultiAlt Unlocked está na fase inicial de manutenção do fork. O roadmap será atualizado conforme os recursos forem auditados, testados e verificados neste repositório:
+
+- **Auditoria de compatibilidade** — comparar o código GPL-3.0 histórico com recursos mais novos do upstream e documentar o que está presente, parcial ou ainda não implementado.
+- **FAQ dentro do app** — respostas rápidas sem sair do MultiAlt.
+- **Ideias da comunidade** — sugestões mais votadas em [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions/categories/ideas).
+
+O MultiAlt Unlocked não fará coisas que violem as regras do Roblox, como cheats, exploits ou compras de itens com Robux em seu nome.
 
 # Desenvolvimento
 
