@@ -61,10 +61,10 @@ Do not ship an installer that could be mistaken for, overwrite, or attempt to up
 
 ## Work plan
 
-1. **Baseline established:** branch this fork from the exact source commit above and preserve the upstream license.
-2. **Reproducible build:** inspect toolchain/CI, run frontend checks and Rust checks, and record actual results. Do not claim a build passed until it has run.
-3. **Fork identity:** introduce a distinct product identifier and safe updater/release configuration before publishing binaries.
-4. **Feature audit:** map the baseline implementations to the current upstream feature catalog, marking each as present, partial, missing, or deliberately not equivalent.
+1. **Baseline established:** complete — branch created from the exact source commit above and the upstream GPL-3.0 license preserved.
+2. **Reproducible build:** pending — inspect toolchain/CI, run frontend checks and Rust checks, and record actual results. Do not claim a build passed until it has run.
+3. **Fork identity (initial pass complete):** the product name, Tauri identifier, WiX upgrade code, data folder, updater repository, and README download guidance now belong to this fork. Signing-key setup and release-workflow audit remain blocked.
+4. **Feature audit:** pending — map the baseline implementations to the current upstream feature catalog, marking each as present, partial, missing, or deliberately not equivalent.
 5. **Maintenance:** add tests around restored/ported behavior and keep changes isolated in feature-specific commits.
 6. **Release:** publish only from this fork, with its own signing material and update channel.
 
