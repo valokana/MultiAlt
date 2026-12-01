@@ -3,6 +3,9 @@ pub const APP_DIR_NAME: &str = "MultiAlt Unlocked";
 /// Pasta usada pelo MultiAlt original. Os arquivos compatíveis são copiados
 /// uma única vez para a pasta do fork, sem apagar nem sobrescrever a origem.
 pub const LEGACY_APP_DIR_NAME: &str = "Roblox Account Manager";
+/// Identificador Tauri antigo. O diretório app_local_data_dir muda quando
+/// o identificador muda; estes dados também precisam acompanhar o fork.
+pub const LEGACY_TAURI_APP_IDENTIFIER: &str = "com.luanmacea.roblox-account-manager";
 /// Arquivo vazio ao lado do executável que força o modo portátil (dados na
 /// própria pasta do exe, como nas versões antigas).
 pub const PORTABLE_MARKER: &str = "portable.txt";
@@ -86,6 +89,23 @@ pub fn legacy_app_data_root() -> Option<PathBuf> {
     base.map(|base| base.join(LEGACY_APP_DIR_NAME))
 }
 
+/// Diretório app_local_data_dir usado pelo identificador do MultiAlt original.
+pub fn legacy_tauri_app_local_data_root() -> Option<PathBuf> {
+    #[cfg(target_os = "windows")]
+    let base = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
+
+    #[cfg(target_os = "macos")]
+    let base = std::env::var_os("HOME")
+        .map(|home| PathBuf::from(home).join("Library").join("Application Support"));
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let base = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local").join("share")));
+
+    base.map(|base| base.join(LEGACY_TAURI_APP_IDENTIFIER))
+}
+
 /// Decide a pasta de dados. Separada da leitura do ambiente para poder ser
 /// testada: precedência é variável de ambiente → modo portátil → perfil do
 /// usuário → pasta do exe (último recurso, quando não há perfil).
@@ -104,52 +124,92 @@ fn decide_data_dir(
     app_root.unwrap_or(exe_dir)
 }
 
-/// Copia os dados do usuário de `from` para `to` **sem nunca sobrescrever** o
-/// que já existe no destino e sem apagar a origem (se algo der errado, basta
-/// voltar a versão antiga do app que os arquivos continuam lá).
-/// Devolve o que foi migrado.
-pub fn migrate_data_files(from: &Path, to: &Path) -> Vec<String> {
+/// Copia itens nomeados sem sobrescrever arquivos existentes no destino.
+/// Diretórios são mesclados, permitindo retomar migrações parciais.
+fn migrate_named_data_items(from: &Path, to: &Path, file_names: &[&str], directory_names: &[&str]) -> Vec<String> {
     let mut migrated = Vec::new();
-    if from == to || !from.exists() {
+    if from == to || !from.exists() || std::fs::create_dir_all(to).is_err() {
         return migrated;
     }
-    if std::fs::create_dir_all(to).is_err() {
-        return migrated;
-    }
-
-    for name in DATA_FILES {
+    for name in file_names {
         let source = from.join(name);
         let target = to.join(name);
         if source.is_file() && !target.exists() && std::fs::copy(&source, &target).is_ok() {
             migrated.push((*name).to_string());
         }
     }
-
-    for name in DATA_DIRS {
+    for name in directory_names {
         let source = from.join(name);
         let target = to.join(name);
-        if source.is_dir() && !target.exists() && copy_dir_recursive(&source, &target).is_ok() {
+        if source.is_dir() && copy_dir_recursive(&source, &target).is_ok_and(|count| count > 0) {
             migrated.push((*name).to_string());
         }
     }
-
     migrated
 }
 
-fn copy_dir_recursive(from: &Path, to: &Path) -> std::io::Result<()> {
-    std::fs::create_dir_all(to)?;
-    for entry in std::fs::read_dir(from)? {
-        let entry = entry?;
-        let target = to.join(entry.file_name());
-        if entry.file_type()?.is_dir() {
-            copy_dir_recursive(&entry.path(), &target)?;
-        } else {
-            std::fs::copy(entry.path(), target)?;
-        }
-    }
-    Ok(())
+pub fn migrate_data_files(from: &Path, to: &Path) -> Vec<String> {
+    migrate_named_data_items(from, to, DATA_FILES, DATA_DIRS)
 }
 
+/// Catálogo de versões e backups de isolamento ficam fora da pasta principal.
+pub fn migrate_legacy_auxiliary_data() -> Vec<String> {
+    let (Some(from), Some(to)) = (legacy_app_data_root(), app_data_root()) else {
+        return Vec::new();
+    };
+    migrate_named_data_items(&from, &to, &["RAMVersions.json"], &["RobloxVersions", "IsolationBackup"])
+}
+
+/// Copia o diretório local inteiro do antigo bundle identifier para o novo.
+/// A origem é mantida e arquivos já presentes no destino não são sobrescritos.
+pub fn migrate_legacy_tauri_app_local_data_dir(to: &Path) {
+    use std::collections::HashSet;
+    use std::sync::{Mutex, OnceLock};
+    static MIGRATED: OnceLock<Mutex<HashSet<PathBuf>>> = OnceLock::new();
+    let migrated = MIGRATED.get_or_init(|| Mutex::new(HashSet::new()));
+    let mut completed = migrated.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if completed.contains(to) { return; }
+    let Some(from) = legacy_tauri_app_local_data_root() else {
+        completed.insert(to.to_path_buf());
+        return;
+    };
+    if from == to || !from.exists() {
+        completed.insert(to.to_path_buf());
+        return;
+    }
+    match copy_dir_recursive(&from, to) {
+        Ok(count) => {
+            completed.insert(to.to_path_buf());
+            if count > 0 {
+                eprintln!("Dados locais do aplicativo migrados: {} arquivo(s)", count);
+            }
+        }
+        Err(error) => {
+            eprintln!("Aviso: migração de dados locais incompleta: {}", error);
+        }
+    }
+}
+
+/// Mescla diretórios recursivamente e copia somente arquivos ausentes.
+fn copy_dir_recursive(from: &Path, to: &Path) -> std::io::Result<usize> {
+    std::fs::create_dir_all(to)?;
+    let mut copied = 0usize;
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let source = entry.path();
+        let target = to.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copied += copy_dir_recursive(&source, &target)?;
+        } else if !target.exists() {
+            match std::fs::copy(&source, &target) {
+                Ok(_) => copied += 1,
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(error) => return Err(error),
+            }
+        }
+    }
+    Ok(copied)
+}
 /// Pasta onde o app lê e grava os dados do usuário, resolvida uma vez por
 /// processo (com a migração da pasta do exe feita junto, na primeira vez).
 pub fn get_runtime_data_dir() -> PathBuf {
@@ -179,6 +239,11 @@ pub fn get_runtime_data_dir() -> PathBuf {
                     );
                 }
             }
+            migrated.extend(
+                migrate_legacy_auxiliary_data()
+                    .into_iter()
+                    .map(|name| name + " (legacy auxiliary data)"),
+            );
 
             if !migrated.is_empty() {
                 eprintln!(
@@ -395,6 +460,13 @@ mod settings_paths_tests {
         }
     }
 
+    #[test]
+    fn the_legacy_tauri_data_root_uses_the_original_bundle_identifier() {
+        if let Some(root) = legacy_tauri_app_local_data_root() {
+            assert_eq!(root.file_name().and_then(|n| n.to_str()), Some(LEGACY_TAURI_APP_IDENTIFIER));
+        }
+    }
+
     // ---- migração ------------------------------------------------------------------
 
     #[test]
@@ -438,6 +510,45 @@ mod settings_paths_tests {
         assert!(migrated.is_empty());
         assert_eq!(std::fs::read(to.join("AccountData.json")).unwrap(), b"current");
 
+        let _ = std::fs::remove_dir_all(&from);
+        let _ = std::fs::remove_dir_all(&to);
+    }
+
+    #[test]
+    fn directory_migration_merges_without_overwriting_existing_files() {
+        let from = temp_dir("merge-from");
+        let to = temp_dir("merge-to");
+        std::fs::create_dir_all(from.join("python").join("scripts")).unwrap();
+        std::fs::create_dir_all(to.join("python").join("scripts")).unwrap();
+        std::fs::write(from.join("python").join("scripts").join("existing.py"), b"legacy").unwrap();
+        std::fs::write(from.join("python").join("scripts").join("new.py"), b"new").unwrap();
+        std::fs::write(to.join("python").join("scripts").join("existing.py"), b"current").unwrap();
+        let migrated = migrate_data_files(&from, &to);
+        assert!(migrated.contains(&"python".to_string()));
+        assert_eq!(std::fs::read(to.join("python").join("scripts").join("existing.py")).unwrap(), b"current");
+        assert_eq!(std::fs::read(to.join("python").join("scripts").join("new.py")).unwrap(), b"new");
+        assert!(from.join("python").join("scripts").join("new.py").exists());
+        let _ = std::fs::remove_dir_all(&from);
+        let _ = std::fs::remove_dir_all(&to);
+    }
+
+    #[test]
+    fn auxiliary_migration_copies_versions_and_isolation_without_overwriting() {
+        let from = temp_dir("aux-from");
+        let to = temp_dir("aux-to");
+        std::fs::write(from.join("RAMVersions.json"), b"legacy-catalog").unwrap();
+        std::fs::create_dir_all(from.join("RobloxVersions").join("channel")).unwrap();
+        std::fs::write(from.join("RobloxVersions").join("channel").join("version.txt"), b"installed").unwrap();
+        std::fs::create_dir_all(from.join("IsolationBackup").join("Scripts")).unwrap();
+        std::fs::write(from.join("IsolationBackup").join("Scripts").join("restore.ps1"), b"script").unwrap();
+        std::fs::create_dir_all(to.join("RobloxVersions").join("channel")).unwrap();
+        std::fs::write(to.join("RobloxVersions").join("channel").join("version.txt"), b"current").unwrap();
+        let migrated = migrate_named_data_items(&from, &to, &["RAMVersions.json"], &["RobloxVersions", "IsolationBackup"]);
+        assert!(migrated.contains(&"RAMVersions.json".to_string()));
+        assert!(migrated.contains(&"IsolationBackup".to_string()));
+        assert_eq!(std::fs::read(to.join("RAMVersions.json")).unwrap(), b"legacy-catalog");
+        assert_eq!(std::fs::read(to.join("RobloxVersions").join("channel").join("version.txt")).unwrap(), b"current");
+        assert_eq!(std::fs::read(to.join("IsolationBackup").join("Scripts").join("restore.ps1")).unwrap(), b"script");
         let _ = std::fs::remove_dir_all(&from);
         let _ = std::fs::remove_dir_all(&to);
     }

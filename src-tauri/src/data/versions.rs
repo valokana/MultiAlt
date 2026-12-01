@@ -297,14 +297,12 @@ fn legacy_versions_catalog_path() -> PathBuf {
 }
 
 pub fn get_versions_catalog_path() -> PathBuf {
-    let modern = std::env::var_os("LOCALAPPDATA").map(|local| {
-        PathBuf::from(local)
-            .join("Roblox Account Manager")
-            .join("RAMVersions.json")
-    });
-    let Some(modern) = modern else {
+    let Some(local) = std::env::var_os("LOCALAPPDATA") else {
         return legacy_versions_catalog_path();
     };
+    let modern = crate::data::settings::app_data_root()
+        .unwrap_or_else(|| PathBuf::from(local).join(crate::data::settings::APP_DIR_NAME))
+        .join("RAMVersions.json");
 
     if !modern.exists() {
         let legacy = legacy_versions_catalog_path();
@@ -320,12 +318,8 @@ pub fn get_versions_catalog_path() -> PathBuf {
 }
 
 pub fn ram_managed_versions_root() -> Option<PathBuf> {
-    let local = std::env::var_os("LOCALAPPDATA")?;
-    Some(
-        PathBuf::from(local)
-            .join("Roblox Account Manager")
-            .join("RobloxVersions"),
-    )
+    std::env::var_os("LOCALAPPDATA")?;
+    crate::data::settings::app_data_root().map(|root| root.join("RobloxVersions"))
 }
 
 #[cfg(test)]
@@ -860,12 +854,11 @@ mod versions_catalog_tests {
         match std::env::var_os("LOCALAPPDATA") {
             Some(local) => {
                 let root = ram_managed_versions_root().expect("root");
-                assert_eq!(
-                    root,
-                    PathBuf::from(local)
-                        .join("Roblox Account Manager")
-                        .join("RobloxVersions")
-                );
+                let expected = crate::data::settings::app_data_root()
+                    .expect("app data root")
+                    .join("RobloxVersions");
+                assert_eq!(root, expected);
+                assert!(expected.starts_with(PathBuf::from(local)));
             }
             None => assert!(ram_managed_versions_root().is_none()),
         }

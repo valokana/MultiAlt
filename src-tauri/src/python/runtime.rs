@@ -132,10 +132,12 @@ static INSTALLING: AtomicBool = AtomicBool::new(false);
 /// backup).
 pub fn runtime_dir(app: &tauri::AppHandle) -> PathBuf {
     use tauri::Manager;
-    app.path()
+    let local_dir = app
+        .path()
         .app_local_data_dir()
-        .unwrap_or_else(|_| crate::data::settings::get_runtime_data_dir())
-        .join("python-runtime")
+        .unwrap_or_else(|_| crate::data::settings::get_runtime_data_dir());
+    crate::data::settings::migrate_legacy_tauri_app_local_data_dir(&local_dir);
+    local_dir.join("python-runtime")
 }
 
 pub fn python_exe(app: &tauri::AppHandle) -> Option<PathBuf> {

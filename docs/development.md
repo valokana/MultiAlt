@@ -323,7 +323,7 @@ Regras:
 
 ## Dados em desenvolvimento
 
-Os arquivos de dados (`AccountData.json`, `AccountData.key`, `RAMSettings.ini`, `RAMScripts.json`, ...) ficam na **pasta de dados do usuário** — `%LOCALAPPDATA%/Roblox Account Manager` no Windows (ver [architecture.md](architecture.md#arquivos-de-persistência)). Isso vale também em `tauri dev`: a mesma pasta do app instalado, **com as contas reais**. Não existe pasta separada para debug.
+Os arquivos de dados (`AccountData.json`, `AccountData.key`, `RAMSettings.ini`, `RAMScripts.json`, ...) ficam na **pasta de dados do usuário** — `%LOCALAPPDATA%/MultiAlt Unlocked` no Windows (ver [architecture.md](architecture.md#arquivos-de-persistência)). Isso vale também em `tauri dev`: a mesma pasta do app instalado, **com as contas reais**. Não existe pasta separada para debug.
 
 Para testar do zero **sem tocar nos seus dados reais**, aponte outra pasta:
 
@@ -334,7 +334,7 @@ $env:RAM_DATA_DIR = "$env:TEMP/ram-dev"; bun run tauri dev
 
 `RAMSettings.ini` é recriado com defaults e, como não existia, `EncryptionOnboardingState` e `FirstRunWalkthroughState` ficam `pending` (o app abre o onboarding).
 
-O `RAM_DATA_DIR` não isola tudo: o catálogo de versões (`RAMVersions.json`, `RobloxVersions/`) e o `IsolationBackup/` continuam em `%LOCALAPPDATA%/Roblox Account Manager`, e o Roblox em si (registro, instalação, clientes) é o da máquina.
+O `RAM_DATA_DIR` não isola tudo: o catálogo de versões (`RAMVersions.json`, `RobloxVersions/`) e o `IsolationBackup/` continuam em `%LOCALAPPDATA%/MultiAlt Unlocked`, e o Roblox em si (registro, instalação, clientes) é o da máquina.
 
 ## i18n
 

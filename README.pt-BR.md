@@ -28,6 +28,8 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 
 **Ainda não há instalador publicado.** O fork está sendo preparado com identidade própria do aplicativo, pasta de dados separada e canal de atualização independente. Não trate os instaladores ou pacotes de atualização do MultiAlt original como versões do MultiAlt Unlocked.
 
+Antes da primeira abertura, feche o MultiAlt original para que os arquivos de contas, navegador e dados locais não sejam alterados enquanto o fork os copia.
+
 # Funcionalidades
 
 ### Contas
@@ -106,7 +108,7 @@ Pelo app: Settings → `Backups` ([detalhes](docs/features/backups.md)). O zip l
 A interface é desenhada pelo Microsoft Edge WebView2 Runtime, então reinstalar o app não resolve. O app tenta se recuperar sozinho: se a interface não aparecer em 25 s, ele reabre com a aceleração de vídeo desligada. Para forçar esse modo, **segure Shift** enquanto o app abre (ou acrescente `--safe-mode` ao campo *Destino* do atalho). Se continuar em branco, repare o **Microsoft Edge WebView2 Runtime** em Configurações do Windows → Aplicativos → Aplicativos instalados → Modificar → Reparar, reinicie o Windows e atualize o driver de vídeo. [Detalhes](docs/features/webview-recovery.md).
 
 **Como saio do modo de vídeo seguro?**
-Uma faixa amarela no topo do app tem o botão **Voltar ao modo normal**. Se ela não aparecer, apague o arquivo `webview.safemode` que fica junto do `RAMSettings.ini` (por padrão em `%LOCALAPPDATA%\Roblox Account Manager`) e abra o app de novo.
+Uma faixa amarela no topo do app tem o botão **Voltar ao modo normal**. Se ela não aparecer, apague o arquivo `webview.safemode` que fica junto do `RAMSettings.ini` (por padrão em `%LOCALAPPDATA%\MultiAlt Unlocked`) e abra o app de novo.
 
 **Funciona no Mac?**
 Ainda não — o suporte a macOS é parcial.

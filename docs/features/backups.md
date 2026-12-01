@@ -42,7 +42,7 @@ Anda junto com a mudança de pasta: os dados saíram de "ao lado do executável"
 
 ## Pasta de dados
 
-Ordem de resolução (ver [architecture.md](../architecture.md#arquivos-de-persistência)): `RAM_DATA_DIR` → `portable.txt` ao lado do exe → `%LOCALAPPDATA%\Roblox Account Manager` → pasta do exe.
+Ordem de resolução (ver [architecture.md](../architecture.md#arquivos-de-persistência)): `RAM_DATA_DIR` → `portable.txt` ao lado do exe → `%LOCALAPPDATA%\MultiAlt Unlocked` → pasta do exe.
 
 Na primeira execução, o que estava ao lado do executável é **copiado** para a pasta nova: nunca sobrescreve arquivo já existente no destino e **nunca apaga a origem**, então voltar para uma versão antiga do app continua funcionando.
 

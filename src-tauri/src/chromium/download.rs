@@ -52,12 +52,12 @@ fn binary_path(version_dir: &Path) -> PathBuf {
 }
 
 pub fn chromium_dir(app: &AppHandle) -> Result<PathBuf, String> {
-    let dir = app
+    let local_dir = app
         .path()
         .app_local_data_dir()
-        .map_err(|e| format!("Could not resolve data directory: {}", e))?
-        .join("chromium");
-    Ok(dir)
+        .map_err(|e| format!("Could not resolve data directory: {}", e))?;
+    crate::data::settings::migrate_legacy_tauri_app_local_data_dir(&local_dir);
+    Ok(local_dir.join("chromium"))
 }
 
 /// Arquivos sem os quais o Chromium abre uma janela em branco e não responde,
