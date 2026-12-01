@@ -81,7 +81,7 @@ Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link p
 # FAQ
 
 **Por que é detectado como vírus?**
-O app não tem assinatura de código, e ferramentas que abrem processos de jogo são falso positivo comum nos modelos de aprendizado de máquina dos antivírus. Toda release é escaneada no VirusTotal e no Windows Defender, e o `.msi` sai limpo. O código é público (Rust + Tauri) — você pode auditar e compilar você mesmo. Baixe só das releases oficiais do GitHub.
+Ainda não foi publicada nem escaneada nenhuma versão do MultiAlt Unlocked. Não use resultados do VirusTotal ou do Windows Defender do MultiAlt original como validação deste fork. Antes da primeira release, o instalador do fork deverá ser compilado, testado e escaneado, com os resultados publicados aqui.
 
 **Como ativo o Multi Roblox?**
 Settings → `General` → `Multi Roblox` (com o Roblox fechado).
@@ -119,7 +119,7 @@ bun run check            # typecheck + todos os testes (vitest + cargo test)
 O primeiro `tauri dev`/`tauri build` compila todas as crates Rust do zero e pode levar alguns minutos; os seguintes são incrementais. A documentação de desenvolvimento fica em [docs/](docs/README.md).
 
 # Preview
-Fotos reais, com os nomes das contas ocultos (o app tem um botão para isso). Clique numa para ver em tamanho real.
+Capturas de referência da interface do MultiAlt original, com os nomes das contas ocultos. A interface do fork pode ser diferente até que sua própria compilação seja validada.
 
 <table>
   <tr><td width="50%"><a href="site/assets/screens/accounts.png"><img src="site/assets/screens/accounts.png" alt="Contas"></a><br><sub><b>Contas</b></sub></td><td width="50%"><a href="site/assets/screens/choose-game.png"><img src="site/assets/screens/choose-game.png" alt="Escolher jogo"></a><br><sub><b>Escolher jogo</b></sub></td></tr>
