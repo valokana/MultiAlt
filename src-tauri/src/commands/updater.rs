@@ -575,22 +575,19 @@ mod updater_tests {
         assert_eq!(nexus.host_str(), Some("raw.githubusercontent.com"));
     }
 
-    /// O app ja apontou para o repositorio de onde este projeto foi bifurcado.
-    /// O banner anunciava a versao do outro projeto e instalar substituiria
-    /// este app pelo binario de la — com assinatura valida, porque a chave
-    /// publica tambem era de la. Este teste existe para isso nao voltar por
-    /// descuido num merge.
+    /// O manifesto deve vir do fork independente. Um URL do upstream poderia
+    /// oferecer o binario de outro projeto e substituir esta instalacao.
     #[test]
     fn the_updater_never_points_at_the_upstream_project() {
         let url = build_manifest_endpoint("stable", "standard").unwrap();
         let alvo = url.as_str().to_ascii_lowercase();
         assert!(
-            !alvo.contains("niccsprojects"),
+            !alvo.contains("niccsprojects") && !alvo.contains("luanmacea"),
             "o updater voltou a apontar para o projeto original: {alvo}"
         );
         assert!(
-            alvo.contains("/luanmacea/"),
-            "o manifesto tem que vir deste repositorio: {alvo}"
+            alvo.contains("/valokana/multialt/update-manifests/stable/latest.json"),
+            "o manifesto tem que vir do fork deste repositorio: {alvo}"
         );
     }
 
