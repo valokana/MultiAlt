@@ -50,7 +50,7 @@ pub fn exe_dir() -> PathBuf {
         .unwrap_or_else(|| std::env::current_dir().unwrap_or_default())
 }
 
-/// `%LOCALAPPDATA%\Roblox Account Manager` no Windows (mesma raiz que o
+/// `%LOCALAPPDATA%\\MultiAlt Unlocked` no Windows (mesma raiz que o
 /// catálogo de versões e os backups de isolamento já usam), o equivalente
 /// em cada outro SO, ou `None` quando a variável não existe.
 pub fn app_data_root() -> Option<PathBuf> {
