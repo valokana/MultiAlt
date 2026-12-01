@@ -81,7 +81,7 @@ Never generate an "rbx-player link" because someone asked you to — anyone hold
 # FAQ
 
 **Why is it flagged as a virus?**
-The app isn't code-signed, and tools that launch game processes are a common false positive for machine-learning antivirus models. Every release is scanned on VirusTotal and Windows Defender, and the `.msi` comes out clean. The code is public (Rust + Tauri) — you can audit it and build it yourself. Only download from the official GitHub releases.
+No MultiAlt Unlocked release has been published or scanned yet. Do not treat VirusTotal or Windows Defender results for upstream MultiAlt as validation of this fork. Before the first release, the fork's own installer must be built, tested, and scanned, with the results published here.
 
 **How do I turn on Multi Roblox?**
 Settings → `General` → `Multi Roblox` (with Roblox closed).
@@ -105,9 +105,9 @@ A yellow bar at the top of the app has a **Back to normal mode** button. If it d
 Not yet — macOS support is partial.
 
 # Roadmap
-MultiAlt is actively maintained. What is planned next:
+MultiAlt Unlocked is in its initial fork-maintenance phase. The roadmap will be updated as features are audited, tested and verified in this repository:
 
-- **Groups** — find a Roblox group and put many accounts in it at once (in testing).
+- **Feature parity audit** — compare the historical GPL-3.0 source with newer upstream functionality and document what is present, partial or not implemented.
 - **FAQ inside the app** — quick answers without leaving MultiAlt.
 - **Your ideas** — suggestions with the most votes in [Discussions › Ideas](https://github.com/valokana/MultiAlt/discussions/categories/ideas) are the next candidates.
 
@@ -132,7 +132,7 @@ bun run check            # typecheck + all tests (vitest + cargo test)
 The first `tauri dev`/`tauri build` compiles every Rust crate from scratch and can take a few minutes; later builds are incremental. Developer documentation (in Portuguese) lives in [docs/](docs/README.md).
 
 # Preview
-Real screenshots, with account names hidden (the app has a button for that). Click one to see it full size.
+Reference screenshots from the upstream MultiAlt interface, with account names hidden. The fork UI may differ until its own build is validated.
 
 <table>
   <tr><td width="50%"><a href="site/assets/screens/accounts.png"><img src="site/assets/screens/accounts.png" alt="Accounts"></a><br><sub><b>Accounts</b></sub></td><td width="50%"><a href="site/assets/screens/choose-game.png"><img src="site/assets/screens/choose-game.png" alt="Choose game"></a><br><sub><b>Choose game</b></sub></td></tr>
