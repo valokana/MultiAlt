@@ -25,14 +25,8 @@ Achou um bug ou tem uma ideia? Abra uma [issue](https://github.com/valokana/Mult
 Nunca gere um "rbx-player link" a pedido de terceiros — quem tiver esse link pode entrar em qualquer jogo (ou até no Roblox Studio) com a sua conta, gastar seu Robux ou fazer você ser banido.
 
 # Download
-**[⬇ Baixar o instalador (.msi)](https://github.com/valokana/MultiAlt/releases/latest/download/MultiAlt-Setup.msi)** — é só isso que a maioria precisa. Sai 0/75 no VirusTotal, instala só para o seu usuário (**sem pedir administrador**) e se atualiza sozinho.
 
-Baixe só deste repositório. Os arquivos `zz-…sig` da [página da release](https://github.com/valokana/MultiAlt/releases/latest) são da atualização automática: não precisa baixá-los.
-
-> Procurando o `.exe` portátil? Ele não está sendo publicado por enquanto (um antivírus o marcou 1/75); o `.msi` também não pede administrador.
-
-> Instalou pelo antigo `-setup.exe`? Ele não é mais publicado, então não se atualiza mais. Desinstale em Configurações do Windows → Aplicativos e instale o `.msi` uma vez — suas contas e configurações continuam.
-
+**Ainda não há instalador publicado.** O fork está sendo preparado com identidade própria do aplicativo, pasta de dados separada e canal de atualização independente. Não trate os instaladores ou pacotes de atualização do MultiAlt original como versões do MultiAlt Unlocked.
 # Funcionalidades
 
 ### Contas
