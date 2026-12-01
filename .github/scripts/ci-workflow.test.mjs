@@ -22,6 +22,10 @@ describe("ci.yml e os checks obrigatorios da main", () => {
     expect(triggerBlock("pull_request")).not.toContain("paths:");
   });
 
+  it("o push tambem valida branches independentes unlocked/*", () => {
+    expect(triggerBlock("push")).toMatch(/branches:[\\s\\S]*- "unlocked\\/\\*\\*"/);
+  });
+
   it("o guard olha os arquivos do PR e pula os jobs quando nao ha codigo", () => {
     expect(yaml).toContain("github.rest.pulls.listFiles");
     expect(yaml).toMatch(/core\.setOutput\('run', code \? 'true' : 'false'\)/);
@@ -29,7 +33,8 @@ describe("ci.yml e os checks obrigatorios da main", () => {
 
   it("os caminhos de codigo do guard sao os mesmos do filtro do push", () => {
     const push = triggerBlock("push");
-    const pushPaths = [...push.matchAll(/- "([^"]+)"/g)].map((m) => m[1]);
+    const pathFilter = push.slice(push.indexOf("    paths:\\n"));
+    const pushPaths = [...pathFilter.matchAll(/- "([^"]+)"/g)].map((m) => m[1]);
     const line = yaml.split("\n").find((l) => l.includes("const CODE_PATHS = "));
     // eslint-disable-next-line no-new-func
     const codePaths = new Function(`${line.trim()} return CODE_PATHS;`)();
