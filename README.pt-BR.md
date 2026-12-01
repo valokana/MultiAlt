@@ -129,4 +129,4 @@ Fotos reais, com os nomes das contas ocultos (o app tem um botão para isso). Cl
 </table>
 
 # Apoie o projeto
-O MultiAlt Unlocked é um fork comunitário independente sob GPL-3.0. O jeito mais fácil de ajudar: **[⭐ dar uma estrela no repositório](https://github.com/valokana/MultiAlt)**, contar para um amigo que joga com alts e mandar bugs ou ideias nas [issues](https://github.com/valokana/MultiAlt/issues) em [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
+O MultiAlt Unlocked é um fork comunitário independente sob GPL-3.0. O jeito mais fácil de ajudar: **[⭐ dar uma estrela no repositório](https://github.com/valokana/MultiAlt)**, contar para um amigo que joga com alts e enviar bugs pelas [issues](https://github.com/valokana/MultiAlt/issues) ou iniciar uma conversa em [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
