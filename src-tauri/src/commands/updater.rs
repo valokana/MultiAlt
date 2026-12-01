@@ -1,15 +1,11 @@
-/// Onde o app procura o manifesto de atualizacao.
+/// Onde o app procura o manifesto de atualizacao deste fork.
 ///
-/// **Este repositorio, nao o original.** Ate aqui o app apontava para
-/// `niccsprojects/Roblox-Account-Manager`, de onde este projeto foi bifurcado:
-/// o banner "atualizacao disponivel" anunciava a versao **do outro projeto** e,
-/// se instalada, substituiria este app pelo binario de la. Nao era so um botao
-/// sobrando — era um caminho para perder o proprio app.
+/// O branch `update-manifests` pertence ao repositorio valokana/MultiAlt.
+/// Nunca apontar para o updater do projeto original: isso poderia oferecer um
+/// instalador diferente e substituir esta instalacao.
 ///
-/// O manifesto fica no branch `update-manifests`, um arquivo por canal:
-/// `update-manifests/<canal>/latest.json`. O canal vem de
-/// [`resolve_manifest_channel`] (`stable`, `beta`, `stable-nexus-ws`,
-/// `beta-nexus-ws`). Quem publica e o workflow `.github/workflows/release.yml`.
+/// Os canais seguem o contrato historico: `stable`, `beta`,
+/// `stable-nexus-ws` e `beta-nexus-ws`.
 const UPDATER_MANIFEST_BASE: &str =
     "https://raw.githubusercontent.com/valokana/MultiAlt/update-manifests";
 
