@@ -48,6 +48,10 @@ The baseline Cargo feature declarations are:
 
 In this baseline, `full` means `standard` plus Nexus and Web API. It is not the newer PRO entitlement system. Preserve this distinction when documenting builds; do not silently equate the old editions with a subscription.
 
+## Feature parity
+
+The detailed source-presence comparison against the current upstream PRO catalog is in [FEATURE_PARITY.md](FEATURE_PARITY.md). It distinguishes historical equivalents from similarly named features with a different scope.
+
 ## Initial safety and release constraints
 
 Before producing a public installer, the fork must get its own product identity and distribution configuration. In particular, review:
