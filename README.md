@@ -42,6 +42,10 @@ Never generate an "rbx-player link" because someone asked you to — anyone hold
 | Make Friends | Friend all your accounts with each other (mesh) or with one account (star), with a configurable delay |
 | Streamer mode | Hide usernames in the list to record or stream |
 | Backups | Create, list and restore backups of accounts, settings, scripts and themes from inside the app |
+| Session history | Review account sessions, joins, leaves and detected drops |
+| AFK recordings | Import TinyTask recordings and play them after launch, reconnect or during AFK cycles |
+| Launch presets | Save groups of accounts and destinations, then launch them manually or on a schedule |
+| Avatars | Save avatar outfits, build from the free catalog and distribute outfits across accounts |
 
 ### Playing
 | Feature | What it does |
@@ -68,12 +72,15 @@ Never generate an "rbx-player link" because someone asked you to — anyone hold
 | Optimization | FPS cap, graphics, window size, process priority, EcoQoS, CPU/memory limits and FastFlags — one profile for normal play and separate ones for Auto Rejoin mains and alts |
 | Pre-launch isolation | Clears cache, registry traces, MachineGuid and MAC before each launch so one account doesn't inherit another's session (Windows, only when no client is open) |
 | Scripts | JavaScript automation inside the manager (sandboxed, with per-script permissions) using the `ram.*` API |
+| Python automation | Run Python scripts with an editor, global functions, dashboard, explorer and inspector |
+| Discord alerts | Send drop/reconnect notifications, account status and daily summaries to your webhook |
+| MultiAlt Live | Show selected Roblox windows in a separate grid for OBS and streaming |
 | Local Web API / Nexus | Local HTTP API and a WebSocket server for external tools and `Nexus.lua` (not in the standard installer) |
 
 ### App
 | Feature | What it does |
 | :--- | :--- |
-| Auto-update | Checks for new versions and updates itself |
+| Update channel | The updater is fork-specific, but updates are not published until the fork's signing keys and release channel are configured |
 | Themes | Built-in theme editor: colors, button style and fonts, with exportable presets |
 | Languages | English, Portuguese and Spanish (German partial) |
 | Safe video mode | If the window ever opens blank, the app recovers by itself (or hold **Shift** while opening) |
@@ -90,7 +97,7 @@ Settings → `General` → `Multi Roblox` (with Roblox closed).
 Byfron has said multiple clients may be seen as suspicious behavior — turn it on at your own risk.
 
 **Can I get banned for using this?**
-It doesn't break Roblox's Terms of Service, but some games forbid alts — check the game's rules first.
+Roblox and individual experiences may have rules about multiple accounts and automation. Check the current Roblox Terms and the rules of each experience.
 
 **How do I back up my accounts?**
 In the app: Settings → `Backups` ([details](docs/features/backups.md)). The zip includes `AccountData.key` — the backup can't be restored without it — so **if you have no password in the app, anyone with the zip can open your accounts**. If you keep backups in the cloud, set a password first (Settings → `Privacy & security` → `Change Encryption Method` → `Open` → `Pass Lock`).
