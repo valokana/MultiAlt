@@ -48,6 +48,20 @@ describe("troca de nome sem quebrar quem já instalou", () => {
   });
 });
 
+describe("instalador do fork não altera o app upstream", () => {
+  const wxs = readFileSync(path.resolve(__dirname, "..", "src-tauri", "wix-peruser.wxs"), "utf8");
+
+  it("não remove atalhos, pastas ou registros do Roblox Account Manager original", () => {
+    expect(wxs).not.toContain("LegacyNameCleanup");
+    expect(wxs).not.toContain("Roblox Account Manager");
+    expect(wxs).not.toContain("LEGACYNAMEINSTALLED");
+  });
+
+  it("só recria atalhos numa instalação nova, não numa atualização do fork", () => {
+    expect(wxs).toContain("<CreateShortcuts>NOT WIX_UPGRADE_DETECTED</CreateShortcuts>");
+  });
+});
+
 /**
  * Ícone em branco na barra de tarefas depois da atualização 0.1.9 → 0.1.10
  * (03/10/2026): o atalho do Menu Iniciar apontava para o `ProductIcon`, que o
