@@ -6,6 +6,7 @@ pub const LEGACY_APP_DIR_NAME: &str = "Roblox Account Manager";
 /// Identificador Tauri antigo. O diretório app_local_data_dir muda quando
 /// o identificador muda; estes dados também precisam acompanhar o fork.
 pub const LEGACY_TAURI_APP_IDENTIFIER: &str = "com.luanmacea.roblox-account-manager";
+pub const TAURI_APP_IDENTIFIER: &str = "org.multialt.unlocked";
 /// Arquivo vazio ao lado do executável que força o modo portátil (dados na
 /// própria pasta do exe, como nas versões antigas).
 pub const PORTABLE_MARKER: &str = "portable.txt";
@@ -89,8 +90,7 @@ pub fn legacy_app_data_root() -> Option<PathBuf> {
     base.map(|base| base.join(LEGACY_APP_DIR_NAME))
 }
 
-/// Diretório app_local_data_dir usado pelo identificador do MultiAlt original.
-pub fn legacy_tauri_app_local_data_root() -> Option<PathBuf> {
+fn local_data_dir_base() -> Option<PathBuf> {
     #[cfg(target_os = "windows")]
     let base = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
 
@@ -103,7 +103,17 @@ pub fn legacy_tauri_app_local_data_root() -> Option<PathBuf> {
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local").join("share")));
 
-    base.map(|base| base.join(LEGACY_TAURI_APP_IDENTIFIER))
+    base
+}
+
+/// app_local_data_dir novo do fork, calculado antes de criar a janela Tauri.
+pub fn app_local_data_root() -> Option<PathBuf> {
+    local_data_dir_base().map(|base| base.join(TAURI_APP_IDENTIFIER))
+}
+
+/// app_local_data_dir usado pelo identificador do MultiAlt original.
+pub fn legacy_tauri_app_local_data_root() -> Option<PathBuf> {
+    local_data_dir_base().map(|base| base.join(LEGACY_TAURI_APP_IDENTIFIER))
 }
 
 /// Decide a pasta de dados. Separada da leitura do ambiente para poder ser
@@ -457,6 +467,13 @@ mod settings_paths_tests {
         if let Some(root) = legacy_app_data_root() {
             assert_eq!(root.file_name().and_then(|n| n.to_str()), Some(LEGACY_APP_DIR_NAME));
             assert_ne!(root, app_data_root().unwrap_or_default());
+        }
+    }
+
+    #[test]
+    fn the_app_local_data_root_uses_the_fork_bundle_identifier() {
+        if let Some(root) = app_local_data_root() {
+            assert_eq!(root.file_name().and_then(|n| n.to_str()), Some(TAURI_APP_IDENTIFIER));
         }
     }
 

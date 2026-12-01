@@ -841,7 +841,7 @@ const MAX_ELEVATED_PARAMETERS_CHARS: usize = 30_000;
 /// Monta a linha de comando do PowerShell elevado com o script embutido.
 ///
 /// O script **não** é gravado em disco: antes ele ia para um `.ps1` em
-/// `%LOCALAPPDATA%\MultiAlt Unlocked\IsolationBackup\Scripts\` (pasta
+/// `%LOCALAPPDATA%\Roblox Account Manager\IsolationBackup\Scripts\` (pasta
 /// gravável por qualquer processo do usuário) e só depois era elevado — outro
 /// processo podia trocar o arquivo nessa janela e rodar código como admin
 /// (TOCTOU). Com `-EncodedCommand` (base64 de UTF-16LE) o conteúdo viaja na

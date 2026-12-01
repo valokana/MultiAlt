@@ -376,6 +376,12 @@ fn autostart_plugin() -> tauri::plugin::TauriPlugin<Wry> {
 }
 
 pub fn run() {
+    // O identifier do fork muda o app_local_data_dir, usado também pelo
+    // WebView2 no Windows/Linux. Migra antes de criar qualquer janela.
+    if let Some(local_data_root) = data::settings::app_local_data_root() {
+        data::settings::migrate_legacy_tauri_app_local_data_dir(&local_data_root);
+    }
+
     // Antes de tudo: é a última hora de mexer nos argumentos que o WebView2 vai
     // receber (ver webview_recovery.rs).
     #[cfg(target_os = "windows")]
