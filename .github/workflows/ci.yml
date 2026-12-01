@@ -14,6 +14,7 @@ on:
     branches:
       - main
       - develop
+      - "unlocked/**"
     paths:
       - "src/**"
       - "src-tauri/**"
