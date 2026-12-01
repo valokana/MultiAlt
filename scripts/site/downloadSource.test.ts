@@ -57,10 +57,15 @@ describe("origem do download", () => {
     }
   });
 
-  it("o botão do README passa pela página /get/readme/", () => {
-    for (const readme of ["README.md", "README.pt-BR.md"]) {
-      const text = readFileSync(join(__dirname, "..", "..", readme), "utf8");
-      expect(text).toContain('href="https://multialt.pages.dev/get/readme/"');
+  it("README do fork não anuncia downloads do projeto upstream", () => {
+    const english = readFileSync(join(__dirname, "..", "..", "README.md"), "utf8");
+    const portuguese = readFileSync(join(__dirname, "..", "..", "README.pt-BR.md"), "utf8");
+
+    expect(english).toContain("No installer is published yet.");
+    expect(portuguese).toContain("Ainda não há instalador publicado.");
+    for (const text of [english, portuguese]) {
+      expect(text).not.toContain("multialt.pages.dev/get/readme/");
+      expect(text).not.toContain("luanmacea/MultiAlt/releases/latest/download");
     }
   });
 });
