@@ -32,6 +32,8 @@ pub const DATA_FILES: &[&str] = &[
     "RAMRecordings.json",
     // Histórico de sessões por conta (uma linha JSON por evento, 90 dias).
     "RAMSessionHistory.jsonl",
+    // Resumo diário e estatísticas do status do Discord.
+    "RAMDiscordStats.json",
     "AccountControlData.json",
 ];
 /// `python`: a pasta de trabalho da automação Python (scripts, `lib/`,
