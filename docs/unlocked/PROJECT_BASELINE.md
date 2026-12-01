@@ -11,8 +11,12 @@ This repository is a derivative work. Preserve upstream copyright and license no
 - Upstream repository: https://github.com/luanmacea/MultiAlt
 - Baseline commit: `12863fd3251265008f63459071e80bf1692d09de`
 - Baseline source reference: v2.5.1-era source tree (the release points to this exact commit; use the SHA rather than relying on the ambiguous `v2.5.1-beta` tag).
+- Manifest versions in this source tree: `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` each currently declare `2.0.0`. The v2.5.1-era label records upstream release provenance, not those internal manifest values.
 - License: GPL-3.0 (see [LICENSE](../../LICENSE)).
 - Working branch: `unlocked/2.5.1-base`
+- Fork identity: `MultiAlt Unlocked` (`org.multialt.unlocked`), with a separate WiX upgrade code and `%LOCALAPPDATA%\\MultiAlt Unlocked` data folder.
+- The first launch copies supported files from the original `%LOCALAPPDATA%\\Roblox Account Manager` folder without deleting or overwriting the originals.
+- Updater manifests now resolve from this fork's `update-manifests` branch. A release must not be published until the upstream public signing key is replaced with a fork-owned keypair and the release workflow is audited.
 
 The baseline contains the old feature implementations and does not contain the newer `src/pro` or `src-tauri/src/license` entitlement architecture. It is intentionally used as the foundation rather than trying to cherry-pick across unrelated/rebased upstream history.
 
