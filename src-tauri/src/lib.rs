@@ -371,7 +371,7 @@ fn leave_webview_safe_mode(app: AppHandle<Wry>) -> Result<(), String> {
 fn autostart_plugin() -> tauri::plugin::TauriPlugin<Wry> {
     // No macOS o padrão do builder já é o LaunchAgent, o mesmo de antes.
     tauri_plugin_autostart::Builder::new()
-        .app_name("Roblox Account Manager")
+        .app_name("MultiAlt Unlocked")
         .build()
 }
 
