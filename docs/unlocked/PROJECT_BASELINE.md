@@ -17,6 +17,7 @@ This repository is a derivative work. Preserve upstream copyright and license no
 - Fork identity: `MultiAlt Unlocked` (`org.multialt.unlocked`), with a separate WiX upgrade code and `%LOCALAPPDATA%\\MultiAlt Unlocked` data folder.
 - The first launch copies supported files from the original `%LOCALAPPDATA%\\Roblox Account Manager` folder without deleting or overwriting the originals.
 - Updater manifests now resolve from this fork's `update-manifests` branch. A release must not be published until the upstream public signing key is replaced with a fork-owned keypair and the release workflow is audited.
+- `createUpdaterArtifacts` is currently disabled so local MSI builds do not depend on signing material. The Tauri updater public key is still inherited in `tauri.conf.json`; it must be replaced with a new fork-owned public key before any release, with the matching private key stored outside the repository.
 
 The baseline contains the old feature implementations and does not contain the newer `src/pro` or `src-tauri/src/license` entitlement architecture. It is intentionally used as the foundation rather than trying to cherry-pick across unrelated/rebased upstream history.
 
