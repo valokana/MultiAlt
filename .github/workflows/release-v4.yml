@@ -44,7 +44,11 @@ concurrency:
 
 jobs:
   release:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip release]') }}
+    # Fork safety: no release is published until the owner explicitly enables
+    # it in Settings → Secrets and variables → Actions → Variables.
+    # This stays false by default; the fork must also provision its own
+    # updater signing key pair before turning it on.
+    if: ${{ vars.MULTIALT_UNLOCKED_RELEASES_ENABLED == 'true' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip release]')) }}
     runs-on: windows-latest
     permissions:
       contents: write
@@ -205,6 +209,23 @@ jobs:
           $config.bundle.targets = $targets
           $config | ConvertTo-Json -Depth 100 | Set-Content src-tauri/tauri.conf.json
           Write-Host "Bundle targets: $($targets -join ', ')"
+
+      - name: Validate fork-owned updater signing keys
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PUBLIC_KEY: ${{ secrets.TAURI_SIGNING_PUBLIC_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            throw "TAURI_SIGNING_PRIVATE_KEY is required before publishing this fork."
+          }
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PUBLIC_KEY)) {
+            throw "TAURI_SIGNING_PUBLIC_KEY is required before publishing this fork."
+          }
+          $upstreamKey = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFEMUREODlFMUI4QTEwNTUKUldSVkVJb2JudGdkcmVKS2Y0U2k3bi9TNUU5b2lremJRWXhrNG91UmRqWFR6cEp3eUZHTis2ZlQK"
+          if ($env:TAURI_SIGNING_PUBLIC_KEY -eq $upstreamKey) {
+            throw "Do not reuse the upstream MultiAlt updater public key. Generate a fork-owned key pair."
+          }
 
       - name: Inject updater public key
         shell: pwsh
