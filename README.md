@@ -1,17 +1,15 @@
 **English** | [Português](README.pt-BR.md)
 
-# MultiAlt — Roblox Account Manager
+# MultiAlt Unlocked — Roblox Account Manager
 ![MultiAlt: choose a game and join with every selected account](site/assets/screens/choose-game.png)
 
 <p align="center">
-  <a href="https://multialt.pages.dev/get/readme/"><img src="Images/download-button.svg" alt="Download for Windows (.msi installer)" width="420"></a>
-  <br>
-  <sub>Windows 10/11 · <a href="https://multialt.pages.dev/">🌐 website</a> · <a href="https://www.youtube.com/@MultiAltApp">▶ YouTube</a> · <a href="https://discord.gg/NPvyWgKbfH">💬 Discord</a></sub>
+  <sub>Windows 10/11 · Independent GPL-3.0 community fork · <a href="https://github.com/valokana/MultiAlt/issues">Issues and feedback</a></sub>
 </p>
 
-[![Total Downloads](https://img.shields.io/github/downloads/luanmacea/MultiAlt/total?label=Total%20Downloads&color=2ea043)](https://github.com/luanmacea/MultiAlt/releases) [![Latest Release Downloads](https://img.shields.io/github/downloads/luanmacea/MultiAlt/latest/total?label=Latest%20Release%20Downloads&color=1f6feb)](https://github.com/luanmacea/MultiAlt/releases/latest) [![Latest Release](https://img.shields.io/github/v/release/luanmacea/MultiAlt?include_prereleases&label=Latest%20Release&color=e36209)](https://github.com/luanmacea/MultiAlt/releases/latest) [![GitHub stars](https://img.shields.io/github/stars/luanmacea/MultiAlt?style=social)](https://github.com/luanmacea/MultiAlt/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/valokana/MultiAlt?style=social)](https://github.com/valokana/MultiAlt/stargazers)
 
-**⭐ Like MultiAlt? [Star the repo](https://github.com/luanmacea/MultiAlt)** (top right of this page). It's free and made by one person, and every star helps more people find it and keeps the updates coming.
+**⭐ Like MultiAlt Unlocked? [Star this repository](https://github.com/valokana/MultiAlt)**. Contributions, bug reports and careful testing help keep the fork maintained.
 
 **The multi Roblox account manager built for the best user experience.** Keep all your Roblox accounts in one place, open as many Roblox clients as you want at the same time and play on your alts without ever logging out — with Auto Rejoin, anti-AFK, server finder, friends join, encrypted storage and much more.
 
@@ -21,19 +19,14 @@ Fast and lightweight: rewritten from scratch in **Rust + TypeScript** with [Taur
 
 Full credit to [ic3w0lf22](https://github.com/ic3w0lf22), who created the original Roblox Account Manager, and to [niccdevs](https://github.com/niccdevs), who maintained it afterwards. This project continues their work: the original Roblox Account Manager was [archived in October 2024](https://github.com/ic3w0lf22/Roblox-Account-Manager), and MultiAlt is its maintained successor. Coming from RAM? **Add → Import Old Account Data** brings your accounts over.
 
-Found a bug or have an idea? Open an [issue](https://github.com/luanmacea/MultiAlt/issues) or talk to us on [Discord](https://discord.gg/NPvyWgKbfH).
+Found a bug or have an idea? Open an [issue](https://github.com/valokana/MultiAlt/issues/new/choose).
 
 # ⚠️ Warning
 Never generate an "rbx-player link" because someone asked you to — anyone holding that link can join any game (or even Roblox Studio) as you, spend your Robux or get your account banned.
 
 # Download
-**[⬇ Download the installer (.msi)](https://github.com/luanmacea/MultiAlt/releases/latest/download/MultiAlt-Setup.msi)** — that's all most people need. It comes out 0/75 on VirusTotal, installs for your user only (**no administrator prompt**) and updates itself.
 
-Only download from this repository. The `zz-…sig` files on the [releases page](https://github.com/luanmacea/MultiAlt/releases/latest) are for the auto-updater: you don't need them.
-
-> Looking for the portable `.exe`? It is not published for now (an antivirus engine flagged it 1/75); the `.msi` doesn't ask for administrator either.
-
-> Installed with the old `-setup.exe`? It is no longer published, so it won't update anymore. Uninstall it from Windows Settings → Apps and install the `.msi` once — your accounts and settings are kept.
+**No installer is published yet.** The fork is being prepared with its own application identity, data directory and update channel. Do not treat upstream MultiAlt installers or update packages as builds of MultiAlt Unlocked.
 
 # Features
 
@@ -116,14 +109,14 @@ MultiAlt is actively maintained. What is planned next:
 
 - **Groups** — find a Roblox group and put many accounts in it at once (in testing).
 - **FAQ inside the app** — quick answers without leaving MultiAlt.
-- **Your ideas** — suggestions with the most votes in [Discussions › Ideas](https://github.com/luanmacea/MultiAlt/discussions/categories/ideas) are the next candidates.
+- **Your ideas** — suggestions with the most votes in [Discussions › Ideas](https://github.com/valokana/MultiAlt/discussions/categories/ideas) are the next candidates.
 
 What MultiAlt will **not** do: anything that breaks Roblox's rules, like cheats, exploits or buying items with Robux for you.
 
 # Community
-- **Chat, help and ideas:** join the [Discord server](https://discord.gg/NPvyWgKbfH).
-- **Questions and ideas:** [Discussions](https://github.com/luanmacea/MultiAlt/discussions).
-- **Found a bug?** Use **Send feedback** in the app, or open an [issue](https://github.com/luanmacea/MultiAlt/issues/new/choose).
+- **Chat, help and ideas:** use [GitHub Discussions](https://github.com/valokana/MultiAlt/discussions).
+- **Questions and ideas:** [Discussions](https://github.com/valokana/MultiAlt/discussions).
+- **Found a bug?** Use **Send feedback** in the app, or open an [issue](https://github.com/valokana/MultiAlt/issues/new/choose).
 - **Security problem?** Report it privately — see the [security policy](SECURITY.md).
 - **Want to help?** Read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
@@ -149,4 +142,4 @@ Real screenshots, with account names hidden (the app has a button for that). Cli
 </table>
 
 # Support the project
-MultiAlt is free, open source and maintained by one person. The easiest way to help: **[⭐ star the repository](https://github.com/luanmacea/MultiAlt)**, tell a friend who plays with alts, and report bugs or ideas in the [issues](https://github.com/luanmacea/MultiAlt/issues) or on [Discord](https://discord.gg/NPvyWgKbfH).
+MultiAlt Unlocked is an independent, GPL-3.0 community fork. The easiest way to help: **[⭐ star the repository](https://github.com/valokana/MultiAlt)**, tell a friend who plays with alts, and report bugs or ideas in the [issues](https://github.com/valokana/MultiAlt/issues) or on [Discord](https://github.com/valokana/MultiAlt/discussions).
