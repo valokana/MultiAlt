@@ -1,5 +1,8 @@
-/// Pasta de dados do app dentro do perfil do usuário.
-pub const APP_DIR_NAME: &str = "Roblox Account Manager";
+/// Pasta de dados própria do fork dentro do perfil do usuário.
+pub const APP_DIR_NAME: &str = "MultiAlt Unlocked";
+/// Pasta usada pelo MultiAlt original. Os arquivos compatíveis são copiados
+/// uma única vez para a pasta do fork, sem apagar nem sobrescrever a origem.
+pub const LEGACY_APP_DIR_NAME: &str = "Roblox Account Manager";
 /// Arquivo vazio ao lado do executável que força o modo portátil (dados na
 /// própria pasta do exe, como nas versões antigas).
 pub const PORTABLE_MARKER: &str = "portable.txt";
@@ -62,6 +65,23 @@ pub fn app_data_root() -> Option<PathBuf> {
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local").join("share")));
 
     base.map(|base| base.join(APP_DIR_NAME))
+}
+
+/// Caminho de dados do MultiAlt original, usado apenas como origem de migração.
+pub fn legacy_app_data_root() -> Option<PathBuf> {
+    #[cfg(target_os = "windows")]
+    let base = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
+
+    #[cfg(target_os = "macos")]
+    let base = std::env::var_os("HOME")
+        .map(|home| PathBuf::from(home).join("Library").join("Application Support"));
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let base = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local").join("share")));
+
+    base.map(|base| base.join(LEGACY_APP_DIR_NAME))
 }
 
 /// Decide a pasta de dados. Separada da leitura do ambiente para poder ser
@@ -135,17 +155,32 @@ pub fn get_runtime_data_dir() -> PathBuf {
     RESOLVED
         .get_or_init(|| {
             let exe = exe_dir();
+            let portable = exe.join(PORTABLE_MARKER).exists();
             let dir = decide_data_dir(
                 std::env::var_os(DATA_DIR_ENV).map(PathBuf::from),
-                exe.join(PORTABLE_MARKER).exists(),
+                portable,
                 app_data_root(),
                 exe.clone(),
             );
             let _ = std::fs::create_dir_all(&dir);
-            let migrated = migrate_data_files(&exe, &dir);
+            let mut migrated = migrate_data_files(&exe, &dir);
+
+            // Importa os arquivos suportados da instalação original para a
+            // pasta isolada do fork. A origem nunca é apagada e arquivos que
+            // já existam no destino nunca são sobrescritos.
+            if !portable {
+                if let Some(legacy_root) = legacy_app_data_root() {
+                    migrated.extend(
+                        migrate_data_files(&legacy_root, &dir)
+                            .into_iter()
+                            .map(|name| name + " (legacy app data)"),
+                    );
+                }
+            }
+
             if !migrated.is_empty() {
                 eprintln!(
-                    "Dados migrados da pasta do executável para {}: {}",
+                    "Dados migrados para {}: {}",
                     dir.display(),
                     migrated.join(", ")
                 );
@@ -347,6 +382,14 @@ mod settings_paths_tests {
         if let Some(root) = app_data_root() {
             assert_eq!(root.file_name().and_then(|n| n.to_str()), Some(APP_DIR_NAME));
             assert!(root.is_absolute(), "{}", root.display());
+        }
+    }
+
+    #[test]
+    fn the_legacy_app_data_root_uses_the_original_folder_name() {
+        if let Some(root) = legacy_app_data_root() {
+            assert_eq!(root.file_name().and_then(|n| n.to_str()), Some(LEGACY_APP_DIR_NAME));
+            assert_ne!(root, app_data_root().unwrap_or_default());
         }
     }
 
