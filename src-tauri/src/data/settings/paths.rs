@@ -403,6 +403,7 @@ mod settings_paths_tests {
         let to = temp_dir("mig-to");
         std::fs::write(from.join("AccountData.json"), b"[]").unwrap();
         std::fs::write(from.join("RAMSettings.ini"), b"[General]\n").unwrap();
+        std::fs::write(from.join("RAMDiscordStats.json"), b"{}").unwrap();
         std::fs::create_dir_all(from.join("RAMThemeFonts").join("sub")).unwrap();
         std::fs::write(from.join("RAMThemeFonts").join("sub").join("a.ttf"), b"font").unwrap();
 
@@ -410,8 +411,10 @@ mod settings_paths_tests {
 
         assert!(migrated.contains(&"AccountData.json".to_string()));
         assert!(migrated.contains(&"RAMSettings.ini".to_string()));
+        assert!(migrated.contains(&"RAMDiscordStats.json".to_string()));
         assert!(migrated.contains(&"RAMThemeFonts".to_string()));
         assert_eq!(std::fs::read(to.join("AccountData.json")).unwrap(), b"[]");
+        assert_eq!(std::fs::read(to.join("RAMDiscordStats.json")).unwrap(), b"{}");
         assert_eq!(
             std::fs::read(to.join("RAMThemeFonts").join("sub").join("a.ttf")).unwrap(),
             b"font"
