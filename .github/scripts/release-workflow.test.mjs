@@ -59,6 +59,19 @@ function linesOutsideGuard(lines, opener) {
   return outside;
 }
 
+describe("segurança de release do fork", () => {
+  it("não publica releases sem opt-in explícito do dono", () => {
+    expect(yaml).toMatch(/vars\.MULTIALT_UNLOCKED_RELEASES_ENABLED == 'true'/);
+  });
+
+  it("exige o par de chaves de assinatura próprio do fork", () => {
+    expect(yaml).toContain("Validate fork-owned updater signing keys");
+    expect(yaml).toContain("TAURI_SIGNING_PRIVATE_KEY is required");
+    expect(yaml).toContain("TAURI_SIGNING_PUBLIC_KEY is required");
+    expect(yaml).toContain("Do not reuse the upstream MultiAlt updater public key");
+  });
+});
+
 describe("interruptor do portatil no release-v4.yml", () => {
   it("existe uma vez so e vem desligado", () => {
     const defs = [...yaml.matchAll(/^\s+PUBLISH_PORTABLE:\s*"?(\w+)"?\s*$/gm)];
