@@ -40,10 +40,19 @@ pub const DATA_FILES: &[&str] = &[
     "RAMDiscordStats.json",
     "AccountControlData.json",
 ];
-/// Diretórios que acompanham o perfil ao mudar a identidade do aplicativo:
-/// fontes de tema, workspace Python, backups ZIP e exports de contas/histórico.
-/// O Python portátil mora fora, em `python-runtime/` do `app_local_data_dir`.
-pub const DATA_DIRS: &[&str] = &["RAMThemeFonts", "python", "backups", "exports"];
+/// Diretórios permitidos dentro dos backups/restores do usuário. Não inclua
+/// aqui `backups/` nem `exports/`: isso permitiria restaurar um ZIP dentro
+/// do próprio catálogo de ZIPs.
+pub const DATA_DIRS: &[&str] = &["RAMThemeFonts", "python"];
+
+/// Diretórios copiados ao migrar o perfil para uma identidade de aplicativo
+/// nova. Backups e exports são preservados, mas não viram alvos de restauração.
+pub const PROFILE_MIGRATION_DIRS: &[&str] = &[
+    "RAMThemeFonts",
+    "python",
+    "backups",
+    "exports",
+];
 
 /// Pasta do executável (onde as versões antigas guardavam tudo).
 pub fn exe_dir() -> PathBuf {
@@ -166,7 +175,7 @@ fn migrate_named_data_items(from: &Path, to: &Path, file_names: &[&str], directo
 }
 
 pub fn migrate_data_files(from: &Path, to: &Path) -> Vec<String> {
-    migrate_named_data_items(from, to, DATA_FILES, DATA_DIRS)
+    migrate_named_data_items(from, to, DATA_FILES, PROFILE_MIGRATION_DIRS)
 }
 
 /// Catálogo de versões e backups de isolamento ficam fora da pasta principal.
@@ -583,6 +592,14 @@ mod settings_paths_tests {
 
         let _ = std::fs::remove_dir_all(&from);
         let _ = std::fs::remove_dir_all(&to);
+    }
+
+    #[test]
+    fn profile_migration_dirs_do_not_expand_the_backup_restore_allowlist() {
+        assert!(PROFILE_MIGRATION_DIRS.contains(&"backups"));
+        assert!(PROFILE_MIGRATION_DIRS.contains(&"exports"));
+        assert!(!DATA_DIRS.contains(&"backups"));
+        assert!(!DATA_DIRS.contains(&"exports"));
     }
 
     #[test]
